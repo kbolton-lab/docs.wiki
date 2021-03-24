@@ -14,4 +14,6 @@ sample="$(sed -n "${LSB_JOBINDEX}p" ${WORKLIST})"
 
 bcftools isec -C $sample.gnomad.ontarget.GATKnormalized.vcf.gz mutect2.merged.nsamples.5orGreater.vcf.gz -w1 -Oz -o $sample.gnomad.ontarget.GATKnormalized.nsamples.vcf.gz
 ```
-3. Call you job:
+3. Call your job with the `-J` parameter and an array:
+```bash
+bsub -o mutect2_gnomadFilter_%J_%I.out -G compute-timley -g /bwileytest2 -q general -M 16G -R 'select[mem>16G] span[hosts=1] rusage[mem=16G]' -a 'docker(kboltonlab/sam_bcftools_tabix_bgzip:1.0)' -J "mutectGnomad[1-161]" ./complement_above5.sh
